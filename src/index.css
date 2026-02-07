@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+  font-family: Roboto, Arial, Helvetica, sans-serif;
+  scroll-behavior: smooth;
+}
+
+:root {
+  /* Base */
+  --color-bg: #0b0b0b;          /* Negro profundo */
+  --color-surface: #141414;     /* Negro elevado (cards) */
+  --color-border: #262626;      /* Bordes sutiles */
+
+  /* Texto */
+  --color-text-primary: #f5f5f5;   /* Texto principal */
+  --color-text-secondary: #a3a3a3; /* Texto secundario */
+
+  /* Acento flúor */
+  --color-primary: #00f5d4;     /* Flúor cyan (tech / energía) */
+  --color-primary-hover: #2fffe4;
+
+  /* Estados */
+  --color-success: #22c55e;     /* Verde éxito */
+  --color-error: #ef4444;       /* Rojo error */
+
+  /* UI */
+  --shadow-glow: 0 0 12px rgba(0, 245, 212, 0.35);
+}
+
+
+[data-theme="light"] {
+  /* Base */
+  --color-bg: #ffffff;          /* Blanco */
+  --color-surface: #f8fafc;     /* Cards */
+  --color-border: #e5e7eb;
+
+  /* Texto */
+  --color-text-primary: #111111;   /* Texto oscuro */
+  --color-text-secondary: #000000;
+
+  /* Acento flúor */
+  --color-primary: #00c9b7;     /* Flúor más suave */
+  --color-primary-hover: #00e6d0;
+
+  /* Estados */
+  --color-success: #16a34a;
+  --color-error: #dc2626;
+
+  /* UI */
+  --shadow-glow: 0 0 0 rgba(0,0,0,0); /* sin glow en claro */
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+}
+
+a {
+  color: var(--color-primary);
+}
+
+button {
+  background: var(--color-primary);
+  box-shadow: var(--shadow-glow);
+}
+
+section {
+  padding: 4rem 0.5rem 0rem;
+}
+
+h2 {
+  font-size: 2.5rem;
+  text-align: center;
+  background: linear-gradient(90deg, #00c9b7 1%,  #ffffff 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+h3 {
+  font-size: 1.5rem;
+  color: var(--color-text-primary);
+  margin-bottom: 0.5rem;
+}
+
+/* Vista de escritorio (PC)*/
+@media (min-width: 1024px) {
+
+  section {
+    padding: 5rem 5rem 0rem;
+  }
+
+  h2 {
+    font-size: 3rem;
+  }
+
+}

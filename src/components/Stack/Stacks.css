@@ -1,0 +1,89 @@
+.stacks {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+}
+
+.stacks__containers {
+    display: flex;
+    width: 20rem;
+    height: 19rem;
+    flex-direction: column;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-primary);
+    box-shadow: 0 0 15px var(--color-success);
+    /* Sombra superior e inferior nítida */
+    border-radius: 10px;
+    justify-content: flex-start;
+    gap: 1rem;
+    align-items: center;
+}
+
+.stacks__containers h3 {
+    color: var(--color-primary);
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 1.5rem;
+    text-shadow: 0 0 10px rgba(0, 245, 212, 0.4);
+    position: relative;
+    padding-bottom: 0.8rem;
+}
+
+.stacks__containers h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 5rem;
+    height: 1px;
+    background: var(--color-success);
+    box-shadow: 0 0 10px var(--color-success), 0 0 2px #fff;
+    border-radius: 2px;
+}
+
+.stack__sub-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.2rem;
+    padding: 0.3rem;
+}
+
+.stack__item {
+    margin: 0;
+    box-sizing: border-box;
+
+    background-color: #1f1f1f;
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+
+    will-change: transform;
+    transition: all 0.2s ease;
+}
+
+/* Vista de escritorio (PC)*/
+@media (min-width: 1024px) {
+
+    .stacks {
+        flex-direction: row;
+    }
+
+    .stack__item:hover {
+        box-shadow: 0 0 8px 1px var(--color-success);
+        background-color: var(--color-success);
+        color: white;
+        border-color: var(--color-success);
+        transform: translateY(-2px);
+    }
+
+    .stacks__containers:hover {
+        box-shadow: 0 0 20px var(--color-success);
+    }
+}

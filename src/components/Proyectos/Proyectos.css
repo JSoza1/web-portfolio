@@ -1,0 +1,205 @@
+/* Contenedor principal del carrousel, centrado */
+.carousel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    padding: 1rem;
+    position: relative;
+    width: 90%;
+    max-width: 50rem;
+    touch-action: pan-y;
+    perspective: 1000px;
+    overflow: hidden;
+    min-height: 25rem;
+}
+
+/* Tarjeta base: oculta por defecto en Móvil (Carousel) */
+.carousel .card-proyecto {
+    /* Usamos mayor especificidad para asegurar que se oculte si no está activa */
+    display: none;
+    width: 100%;
+}
+
+/* En MÓVIL: Solo mostramos la activa */
+.carousel .card-proyecto.active {
+    display: flex;
+}
+
+/* Animaciones exclusivas de la versión Móvil */
+.carousel .card-proyecto.active.slide-in-right {
+    animation: slideFromRight 0.5s ease-out forwards;
+}
+
+.carousel .card-proyecto.active.slide-in-left {
+    animation: slideFromLeft 0.5s ease-out forwards;
+}
+
+@keyframes slideFromRight {
+    0% {
+        opacity: 0;
+        transform: translateX(6rem);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideFromLeft {
+    0% {
+        opacity: 0;
+        transform: translateX(-6rem);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Indicadores */
+.indicadores {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.punto {
+    width: 0.5rem;
+    height: 0.5rem;
+    background-color: var(--color-border);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.punto.activo {
+    background-color: var(--color-primary);
+    transform: scale(1.4);
+}
+
+/* Botones de Navegación (Carrusel) */
+.nav-btn {
+    position: absolute;
+    /* Ajustamos el top para centrarlo verticalmente respecto a la imagen (15rem altura / 2 + padding del carousel) */
+    top: 8.5rem;
+    transform: translateY(-50%);
+
+    background-color: rgba(0, 0, 0, 0.3);
+    /* Fondo más sutil */
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(4px);
+    /* Efecto vidrio */
+
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 20;
+    /* Mayor que la card */
+
+    display: none;
+    /* Oculto en móvil por defecto */
+    align-items: center;
+    justify-content: center;
+
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+
+    /* Quitar estilos por defecto de botón */
+    outline: none;
+    padding: 0;
+}
+
+.nav-btn:hover {
+    background-color: var(--color-primary);
+    color: #000;
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 0 10px var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+/* Posición dentro de la imagen */
+.nav-btn.prev {
+    left: 1.5rem;
+    /* 1rem de padding del container + 0.5rem extra */
+}
+
+.nav-btn.next {
+    right: 1.5rem;
+}
+
+/* =========================================
+   TABLETS (768px - 1023px)
+   ========================================= */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .carousel {
+        width: 80%;
+        /* Un poco más angosto para dar espacio a los botones si están fuera */
+        max-width: 28rem;
+    }
+
+    .nav-btn {
+        display: flex;
+        /* Mostrar solo en tablet */
+        width: 3rem;
+        height: 3rem;
+        font-size: 1.5rem;
+        background-color: rgba(0, 0, 0, 0.6);
+        /* Un poco más oscuro para contraste */
+    }
+
+    /* Mantenerlos dentro de la imagen, no fuera */
+    .nav-btn.prev {
+        left: 2rem;
+    }
+
+    .nav-btn.next {
+        right: 2rem;
+    }
+}
+
+
+
+/* =========================================
+   VISTA DE ESCRITORIO (PC) >= 1024px
+   ========================================= */
+@media (min-width: 1024px) {
+
+    .carousel {
+        display: grid;
+        /* Grid responsivo: mínimo 320px de ancho por tarjeta para evitar contenido apretado */
+        grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+        gap: 2rem;
+
+        width: 100%;
+        max-width: 1200px;
+        overflow: visible;
+        padding: 2rem 0;
+    }
+
+    .carousel .card-proyecto {
+        /* Forzamos mostrar TODOS los proyectos sin importar la clase 'active' */
+        display: flex !important;
+        flex-direction: column;
+        /* Tarjeta vertical */
+        height: 100%;
+
+        /* Resetear todas las cosas de móvil */
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+
+        /* El resto de estilos visuales están en ProjectCard.css */
+    }
+
+    /* Ocultar indicadores y botones en PC */
+    .indicadores,
+    .nav-btn {
+        display: none;
+    }
+}

@@ -1,0 +1,23 @@
+.pixel-chispa {
+  position: absolute;
+  width: 6px;  /* Tamaño del píxel */
+  height: 6px;
+  background-color: var(--colorElegido);
+  pointer-events: none;
+  box-shadow: 0 0 10px var(--colorElegido); /* El brillo neón */
+  
+  /* Animación: dura 0.6 segundos y se detiene al final (forwards) */
+  animation: volar 0.6s forwards cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+@keyframes volar {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    /* La chispa se mueve a su destino y se achica hasta desaparecer */
+    transform: translate(var(--distanciaX), var(--distanciaY)) scale(0);
+    opacity: 0;
+  }
+}

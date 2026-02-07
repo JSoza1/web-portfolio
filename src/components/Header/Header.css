@@ -1,0 +1,169 @@
+.header {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 8vh; /* Altura total del header */
+    z-index: 1000; /* Asegura que el header esté por encima del contenido */
+}
+
+/* Contenedor de botones */
+.header__btns {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 1rem;
+    height: 100%;
+    background-color: #1a1a1a; /* Color de fondo del header */
+    position: relative;
+    z-index: 1100; /* Asegura que los botones estén por encima del header */
+}
+
+/* Menu (Estado Base: Escondido arriba) */
+.header__nav {
+    position: fixed; /* Fijo en la pantalla */
+    top: 8vh; /* Misma altura que el header */
+    width: 100%; /* Ocupa todo el ancho */
+    height: 40vh; /* Altura de la persiana */
+    background-color: #222222; /* Color de fondo */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* Estado base: escondido arriba */
+    transform: translateY(-100%);
+
+    /* Transición del menu */
+    transition: transform 0.4s ease-in-out;
+
+    z-index: 1050; /* Por debajo de la barra, pero sobre el contenido */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Sombra para dar profundidad */
+}
+
+/* Menu activo */
+.header__nav--active {
+    transform: translateY(0);
+}
+
+
+/* Estilo lista */
+.header__list {
+    list-style: none; /* Quita los puntos de la lista */
+    padding: 0; /* Quita el padding */
+    margin: 0; /* Quita el margen */
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: center;
+}
+
+/* Estilo enlaces de lista */
+.header__link {
+    text-decoration: none; /* Elimina el subrayado */
+    color: white;
+    font-size: 1.6rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+/* Contenedor boton */
+.btn_x {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 5vh;
+    height: 5vh;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+/* Estilo lineas */
+.btn_x_linea,
+.btn_x_linea--active {
+    width: 100%;
+    height: 3px;
+    background-color: var(--color-primary);
+    border-radius: 2px;
+    position: absolute;
+    left: 0;
+    transition: all 0.3s ease;
+}
+
+/* Estilo linea individual - Estado Normal */
+.btn_x_linea:nth-child(1) {
+    top: 35%;
+    transform: rotate(0);
+}
+
+.btn_x_linea:nth-child(2) {
+    top: 65%;
+    transform: rotate(0);
+}
+
+/* Estilo linea activa - Estado X */
+.btn_x_linea--active:nth-child(1) {
+    top: 50%;
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.btn_x_linea--active:nth-child(2) {
+    top: 50%;
+    transform: translateY(-50%) rotate(-45deg);
+}
+
+/* Vista de escritorio (PC)*/
+@media (min-width: 1024px) {
+
+    /* Ocultar boton hamburguesa */
+    .btn_x {
+        display: none;
+    }
+
+   /* Contenedor principal */
+    .header {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 2rem; /* Espacio entre los Links y el Switch */
+        background-color: #1a1a1a;
+    }
+
+    /* Contenedor navegación */
+    .header__nav {
+        position: static;
+        width: auto;
+        height: auto;
+        order: -1; /* Mantiene los Links visualmente antes del Switch */
+        background-color: transparent; /* Color de fondo */
+        box-shadow: none; /* Sin sombra */
+
+        /* Estado base: sin esconder arriba */
+        transform: none;
+    }
+
+    /* Estilo lista */
+    .header__list {
+        flex-direction: row;
+        gap: 2rem;
+    }
+
+    /* Estilo links */
+    .header__link {
+        font-size: 1.1rem;
+        opacity: 0.9;
+        color: white;
+    }
+
+    .header__link:hover {
+        opacity: 1;
+        color: var(--color-primary);
+    }
+
+    /* Contenedor de Switch */
+    .header__btns {
+        padding: 0;
+    }
+
+}

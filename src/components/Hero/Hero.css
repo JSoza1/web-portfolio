@@ -1,0 +1,199 @@
+/* Contenedor principal */
+.hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    gap: 1.5rem;
+}
+
+/* Contenedor segundo nivel */
+.hero__presentation {
+    display: flex;
+    width: 100%;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+/* Contenedores tercer nivel */
+.hero__image-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20rem;
+}
+
+.hero__title {
+    width: 30rem;
+    font-size: 1rem;
+}
+
+.hero__title span:first-child {
+    color: var(--color-text-primary);
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+}
+
+.hero__title .hero__subtitle {
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    background: linear-gradient(90deg, #76ff1b 0%, #00f5d4 70%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero__image-container img {
+    mask-image: linear-gradient(black 90%,
+            transparent);
+    max-width: 100%;
+}
+
+/* Botones del Hero */
+.hero__buttons {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.hero__btn {
+    text-decoration: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: 0.4rem;
+    font-weight: 600;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+    border: 1px solid var(--color-primary);
+    cursor: pointer;
+
+    /* Para alinear contenido (texto o iconos) */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.hero__btn.icon {
+    padding: 0.4rem;
+    /* Padding cuadrado para solo iconos */
+}
+
+.hero__btn.icon svg {
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+/* Estilo Primario (CV) */
+.hero__btn.primary {
+    background-color: var(--color-primary);
+    color: #000;
+    box-shadow: 0 0 10px rgba(0, 245, 212, 0.3);
+}
+
+.hero__btn.primary:hover {
+    background-color: transparent;
+    color: var(--color-text-primary);
+    box-shadow: 0 0 15px var(--color-primary);
+}
+
+/* Estilo Secundario (GitHub, Contacto) */
+.hero__btn.secondary {
+    background-color: transparent;
+    color: var(--color-text-primary);
+}
+
+.hero__btn.secondary:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 10px var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+/* Contenedor segundo nivel*/
+.hero__text {
+    width: 100%;
+    text-align: justify;
+    color: var(--color-text-primary);
+}
+
+/* Vista de tablet (768px - 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+
+    /* Contenedores tercer nivel */
+    .hero__image-container {
+        width: 12rem;
+    }
+
+    .hero__title span:first-child {
+        font-size: 2.6rem;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+    }
+
+    .hero__title .hero__subtitle {
+        font-size: 2.5rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+    }
+
+    /* Contenedor segundo nivel*/
+    .hero__text {
+        width: 100%;
+        text-align: center;
+    }
+
+}
+
+/* Vista de escritorio (PC)*/
+@media (min-width: 1024px) {
+
+    /* Contenedores tercer nivel */
+    .hero__image-container {
+        width: 12rem;
+    }
+
+    .hero__title span:first-child {
+        font-size: 2.6rem;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+    }
+
+    .hero__title .hero__subtitle {
+        font-size: 2.5rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+    }
+
+    /* Contenedor segundo nivel*/
+    .hero__text {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* Restaurar tamaño de botones en PC a su tamaño original */
+    .hero__buttons {
+        gap: 1rem;
+        margin-top: 1.5rem;
+        justify-content: flex-start;
+    }
+
+    .hero__btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+        border-radius: 0.5rem;
+    }
+
+    .hero__btn.icon {
+        padding: 0.6rem;
+    }
+
+    .hero__btn.icon svg {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+
+}
